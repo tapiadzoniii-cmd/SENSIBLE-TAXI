@@ -1,1 +1,61 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>SENSIBLE TAXI</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#687386; --gold:#f0b323; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; font-family:Arial, sans-serif; background:#f3f5f8; color:var(--ink); }
+    .container { width:min(100%,480px); min-height:100vh; margin:auto; padding:28px 20px; display:flex; flex-direction:column; justify-content:center; }
+    header { text-align:center; margin:12px 0 32px; }
+    .logo { font-size:29px; font-weight:800; letter-spacing:1px; }
+    .logo span { color:#d99a00; }
+    .tagline { color:var(--muted); font-size:14px; margin-top:10px; }
+    .card { background:#fff; border-radius:20px; padding:24px; box-shadow:0 8px 30px rgba(20,30,50,.07); }
+    h1 { margin:0 0 22px; font-size:21px; }
+    label { display:block; font-size:12px; font-weight:700; letter-spacing:.5px; margin:17px 0 8px; }
+    input { width:100%; padding:15px; border:1px solid #dce1e9; border-radius:10px; font-size:16px; background:#fff; color:var(--ink); }
+    input:focus { outline:2px solid #f0b323; border-color:transparent; }
+    button { width:100%; border:0; border-radius:12px; padding:16px; margin-top:22px; background:var(--gold); color:#172033; font-size:16px; font-weight:700; cursor:pointer; }
+    button:focus-visible { outline:3px solid #172033; outline-offset:3px; }
+    #message { margin-top:16px; line-height:1.5; font-size:14px; color:#344054; }
+    .note { text-align:center; color:#7a8494; font-size:12px; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="logo">SENSIBLE <span>TAXI</span></div>
+      <div class="tagline">A ride at a fixed price, no surprises!</div>
+    </header>
+    <section class="card" aria-labelledby="booking-title">
+      <h1 id="booking-title">Book your ride</h1>
+      <form id="ride-form">
+        <label for="from">PICK-UP LOCATION</label>
+        <input id="from" name="from" type="text" placeholder="Where should we pick you up?" autocomplete="street-address" required>
+        <label for="to">DESTINATION</label>
+        <input id="to" name="to" type="text" placeholder="Where are you going?" required>
+        <button type="submit">Book a Ride</button>
+      </form>
+      <div id="message" role="status" aria-live="polite"></div>
+    </section>
+    <p class="note">Simple. Transparent. Convenient.</p>
+  </main>
+  <script>
+    document.getElementById('ride-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const from = document.getElementById('from').value.trim();
+      const to = document.getElementById('to').value.trim();
+      const message = document.getElementById('message');
+      if (!from || !to) {
+        message.textContent = 'Please enter both locations.';
+        return;
+      }
+      message.textContent = 'Your trip details are entered: ' + from + ' → ' + to + '. Sending orders and price confirmation will be added in the next development step.';
+    });
+  </script>
+</body>
+</html>
